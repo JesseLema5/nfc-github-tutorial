@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skate Trick Generator</title>
+</head>
+<body>
+  <h1>Skate Trick Generator</h1>
+  <button id="roll-btn">Pick a Trick</button>
+  <p id="trick-out">Tap the button to roll a trick.</p>
+
+  <script>
+    const tricks = ["Kickflip", "50-50 Grind", "Shuvit", "Boardslide", "Ollie up a curb"];
+    document.getElementById("roll-btn").addEventListener("click", () => {
+      const pick = tricks[Math.floor(Math.random() * tricks.length)];
+      document.getElementById("trick-out").textContent = "Next trick: " + pick;
+    });
+  </script>
+</body>
+</html>
