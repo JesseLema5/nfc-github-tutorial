@@ -3,173 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Leer stap voor stap websites bouwen met HTML, CSS, JavaScript en GitHub Pages.">
-  <title>Webbouwen — jouw eerste stappen op het web</title>
+  <meta name="description" content="Gids: NFC-stickers programmeren en een eigen website publiceren met GitHub Pages.">
+  <title>NFC-sticker + eigen website: stap voor stap</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
+
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Webbouwen startpagina">
-      <span class="brand-mark">&lt;/&gt;</span><span>webbouwen<span class="brand-dot">.</span></span>
-    </a>
+    <a class="brand" href="#top">NFC &amp; Web</a>
     <nav aria-label="Hoofdnavigatie">
-      <a href="#start">Begin</a>
-      <a href="#bouwen">Bouwen</a>
-      <a href="#publiceren">Publiceren</a>
-      <a href="#veilig">Veilig online</a>
+      <a href="#nfc">1. NFC</a>
+      <a href="#github">2. GitHub</a>
+      <a href="#koppelen">3. Koppelen</a>
+      <a href="#leren">Meer leren</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="start">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> JOUW WEBDEV-AVONTUUR BEGINT HIER</p>
-        <h1>Van idee naar<br><span>eigen website.</span></h1>
-        <p class="hero-intro">Leer hoe het web werkt en bouw zelf pagina's met HTML, CSS en JavaScript. Daarna ontdek je hoe je ze online zet met GitHub Pages.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#bouwen">Start met bouwen <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#route">Bekijk het stappenplan</a>
+
+    <section class="hero" id="top">
+      <p class="label">Gids</p>
+      <h1>Tik op de sticker.<br>Open je website.</h1>
+      <p class="lead">Een NFC-sticker kan een webadres bewaren. Houd je telefoon ertegenaan en de pagina opent. Op deze pagina leer je eerst met de sticker werken, en daarna hoe je zelf een gratis website maakt waar de sticker naar verwijst.</p>
+      <ol class="overview">
+        <li><a href="#nfc"><span>1</span> NFC-apps installeren en een sticker beschrijven</a></li>
+        <li><a href="#github"><span>2</span> GitHub-account, repository en website publiceren</a></li>
+        <li><a href="#koppelen"><span>3</span> Je website-adres op de sticker zetten</a></li>
+      </ol>
+    </section>
+
+    <!-- DEEL 1: NFC -->
+    <section class="section" id="nfc">
+      <p class="label">Deel 1</p>
+      <h2>NFC-stickers gebruiken</h2>
+
+      <h3>Wat is NFC?</h3>
+      <p>NFC (<em>Near Field Communication</em>) laat apparaten op enkele centimeters afstand gegevens uitwisselen. Een NFC-sticker heeft geen batterij. Hij bevat een kleine chip met een beetje geheugen, genoeg voor bijvoorbeeld een webadres. De sticker bewaart dus niet de website zelf, alleen de link ernaar.</p>
+
+      <h3>Wat heb je nodig?</h3>
+      <ul class="plain">
+        <li>Een telefoon met NFC (de meeste Android-toestellen en iPhones vanaf de 7).</li>
+        <li>Een beschrijfbare NFC-sticker (bijvoorbeeld type NTAG213, NTAG215 of NTAG216).</li>
+        <li>De gratis app <strong>NFC Tools</strong>.</li>
+        <li>Optioneel, alleen Android: de app <strong>NFC Tasks</strong> voor automatische acties.</li>
+      </ul>
+
+      <h3>Stap 1: Installeer de apps</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>App</th><th>Waarvoor</th><th>Platform</th><th>Downloaden</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>NFC Tools</strong></td>
+              <td>Stickers lezen en beschrijven</td>
+              <td>Android, iPhone</td>
+              <td>
+                <a href="https://play.google.com/store/apps/details?id=com.wakdev.wdnfc" target="_blank" rel="noopener noreferrer">Google Play ↗</a><br>
+                <a href="https://apps.apple.com/app/nfc-tools/id1252962749" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>NFC Tasks</strong></td>
+              <td>Acties starten als je een sticker scant (optioneel)</td>
+              <td>Alleen Android</td>
+              <td><a href="https://www.wakdev.com/en/apps/other-apps/nfc-tasks" target="_blank" rel="noopener noreferrer">Uitleg en download ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Android:</strong> controleer of NFC aan staat via Instellingen → Verbonden apparaten (of zoek op “NFC”). Bij sommige toestellen moet het scherm ontgrendeld zijn om te scannen.</p>
+
+      <h3>Stap 2: Beschrijf de sticker met een webadres</h3>
+      <p>De namen van de menu's kunnen per versie en taal een beetje verschillen.</p>
+      <ol class="steps">
+        <li>Open <strong>NFC Tools</strong> en ga naar het tabblad <strong>Schrijven</strong>.</li>
+        <li>Kies <strong>Een record toevoegen</strong>.</li>
+        <li>Kies <strong>URL/URI</strong> en typ het volledige adres, beginnend met <code>https://</code>.</li>
+        <li>Tik op <strong>OK</strong> en daarna op <strong>Schrijven</strong>.</li>
+        <li>Houd de achterkant van je telefoon tegen de sticker, tot de app meldt dat het schrijven gelukt is. Beweeg niet tijdens het schrijven.</li>
+      </ol>
+      <p class="note">Heb je nog geen eigen website? Probeer eerst met een bestaand adres, zoals <code>https://github.com</code>. Je kunt de sticker later opnieuw beschrijven.</p>
+
+      <h3>Stap 3: Test de sticker</h3>
+      <ul class="plain">
+        <li><strong>iPhone (XS of nieuwer):</strong> houd de telefoon bij de sticker met een ontgrendeld scherm. Er verschijnt een melding om de link te openen.</li>
+        <li><strong>Android:</strong> houd de telefoon bij de sticker. De link opent meestal direct in je browser.</li>
+        <li><strong>Lukt het niet?</strong> Gebruik in NFC Tools het tabblad <strong>Lezen</strong> om te zien wat er op de sticker staat.</li>
+      </ul>
+
+      <h3>Stap 4 (optioneel, Android): Acties met NFC Tasks</h3>
+      <p>Met NFC Tasks kun je een taak aan een sticker koppelen, zoals wifi aanzetten of een app openen. Je kiest in de app een taak, schrijft die naar de sticker en geeft de gevraagde machtigingen. Niet elke actie werkt op elke Android-versie of elk toestel.</p>
+
+      <h3>Tips</h3>
+      <ul class="plain">
+        <li>Plak stickers niet direct op metaal, tenzij het een speciale “on-metal”-sticker is.</li>
+        <li>Schrijf het definitieve adres pas als je website online staat.</li>
+        <li>Zet de sticker <strong>niet</strong> op “alleen-lezen” (vergrendelen). Dat kan niet ongedaan worden gemaakt, en dan kun je het adres nooit meer wijzigen.</li>
+        <li>Een NFC-sticker is niet versleuteld. Zet er alleen informatie op die iedereen mag zien.</li>
+      </ul>
+    </section>
+
+    <!-- DEEL 2: GITHUB -->
+    <section class="section" id="github">
+      <p class="label">Deel 2</p>
+      <h2>Een website publiceren met GitHub Pages</h2>
+      <p>GitHub Pages toont gratis een website die bestaat uit HTML-, CSS- en JavaScript-bestanden. Je krijgt een webadres dat je op de NFC-sticker kunt zetten.</p>
+
+      <div class="warning">
+        <strong>Eerst lezen</strong>
+        <p>Een GitHub Pages-website is openbaar op internet, zelfs als de repository privé is. Zet er geen persoonlijke gegevens, privéfoto's, wachtwoorden of geheime sleutels op. Laat bij twijfel een ouder of vertrouwde volwassene meekijken.</p>
+      </div>
+
+      <h3>Stap 1: Maak een GitHub-account</h3>
+      <ol class="steps">
+        <li>Ga naar <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com/signup ↗</a>.</li>
+        <li>Vul een e-mailadres, wachtwoord en gebruikersnaam in. Je gebruikersnaam komt later in het adres van je website, kies dus iets wat geen echte naam of persoonlijke info bevat.</li>
+        <li>Bevestig je e-mailadres met de code die je ontvangt.</li>
+      </ol>
+      <p class="note">GitHub vereist minimaal 13 jaar (in sommige landen hoger) en een echte geboortedatum. Ben je nog niet oud genoeg, vraag dan een ouder of verzorger om de actuele regels samen te bekijken. Deel nooit je wachtwoord.</p>
+
+      <h3>Stap 2: Maak een repository</h3>
+      <p>Een <strong>repository</strong> (kort: “repo”) is de projectmap waarin je bestanden op GitHub staan.</p>
+      <ol class="steps">
+        <li>Klik rechtsboven op <strong>+</strong> en kies <strong>New repository</strong> (of ga naar <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">github.com/new ↗</a>).</li>
+        <li>Geef de repository een naam, bijvoorbeeld <code>mijn-website</code>.</li>
+        <li>Kies <strong>Public</strong>. Op een gratis account werkt GitHub Pages alleen met publieke repositories.</li>
+        <li>Klik op <strong>Create repository</strong>.</li>
+      </ol>
+
+      <h3>Stap 3: Upload je bestanden</h3>
+      <ol class="steps">
+        <li>Op de pagina van je nieuwe repository: klik op <strong>uploading an existing file</strong> (of <strong>Add file → Upload files</strong>).</li>
+        <li>Sleep je bestanden erin, minstens <code>index.html</code>. Eventueel ook <code>style.css</code> en <code>script.js</code>.</li>
+        <li>Klik onderaan op <strong>Commit changes</strong> om op te slaan.</li>
+      </ol>
+      <p class="note">Het startbestand moet precies <code>index.html</code> heten en direct in de hoofdmap van de repository staan, niet in een submap.</p>
+
+      <h3>Stap 4: Zet GitHub Pages aan</h3>
+      <ol class="steps">
+        <li>Open in je repository het tabblad <strong>Settings</strong>.</li>
+        <li>Kies links in het menu <strong>Pages</strong>.</li>
+        <li>Zet bij <strong>Build and deployment → Source</strong> de optie op <strong>Deploy from a branch</strong>.</li>
+        <li>Kies bij <strong>Branch</strong> de branch <code>main</code> en de map <code>/ (root)</code>. Klik op <strong>Save</strong>.</li>
+        <li>Wacht één tot enkele minuten en vernieuw de pagina. Bovenaan verschijnt het adres van je website.</li>
+      </ol>
+
+      <h3>Je webadres</h3>
+      <p>Het adres heeft altijd dezelfde vorm. Vul hieronder je gegevens in om het te zien:</p>
+      <form class="url-builder" id="url-builder" autocomplete="off">
+        <label>GitHub-gebruikersnaam
+          <input type="text" id="gh-user" placeholder="jouwnaam" spellcheck="false" autocapitalize="off">
+        </label>
+        <label>Naam van de repository
+          <input type="text" id="gh-repo" placeholder="mijn-website" spellcheck="false" autocapitalize="off">
+        </label>
+        <div class="url-result">
+          <output id="url-output" for="gh-user gh-repo">https://<em>gebruikersnaam</em>.github.io/<em>repository</em>/</output>
+          <button type="button" id="copy-url" disabled>Kopieer</button>
         </div>
-        <div class="hero-note"><span class="note-icon">✦</span> Geen ervaring nodig. Gewoon nieuwsgierig zijn.</div>
-      </div>
-      <div class="code-window" aria-label="Voorbeeld van HTML-code">
-        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>index.html</span><span class="window-tag">HTML</span></div>
-        <pre><code><span class="code-purple">&lt;!doctype html&gt;</span>
-<span class="code-blue">&lt;html&gt;</span>
-  <span class="code-blue">&lt;body&gt;</span>
-    <span class="code-blue">&lt;h1&gt;</span>Hallo wereld!<span class="code-blue">&lt;/h1&gt;</span>
-    <span class="code-blue">&lt;p&gt;</span>
-      Ik bouw mijn eigen website.
-    <span class="code-blue">&lt;/p&gt;</span>
-  <span class="code-blue">&lt;/body&gt;</span>
-<span class="code-blue">&lt;/html&gt;</span></code></pre>
-        <div class="code-footer"><span><span class="live-dot"></span> Klaar om te bouwen</span><span>01 / 03</span></div>
-      </div>
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      </form>
+      <p class="note">Controleer het adres altijd in je browser voordat je het op een sticker zet.</p>
     </section>
 
-    <section class="section route-section" id="route">
-      <div class="section-heading">
-        <p class="eyebrow">DE ROUTE</p>
-        <h2>Vier stappen. Veel mogelijkheden.</h2>
-        <p>Je hoeft niet alles in één keer te leren. Volg de route op je eigen tempo.</p>
-      </div>
-      <div class="steps-grid">
-        <article class="step-card"><span class="step-number">01</span><div class="step-icon purple">⌘</div><h3>Ontdek het web</h3><p>Leer wat een website is en hoe HTML, CSS en JavaScript samenwerken.</p><a href="#web">Ontdek de basis <span>↗</span></a></article>
-        <article class="step-card"><span class="step-number">02</span><div class="step-icon blue">✎</div><h3>Bouw een pagina</h3><p>Schrijf je eerste code, geef je pagina stijl en voeg interactie toe.</p><a href="#bouwen">Aan de slag <span>↗</span></a></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-icon green">⌁</div><h3>Ontdek GitHub</h3><p>Bewaar je bestanden, volg wijzigingen en leer wat een repository is.</p><a href="#github">Leer GitHub kennen <span>↗</span></a></article>
-        <article class="step-card"><span class="step-number">04</span><div class="step-icon orange">↗</div><h3>Zet je site online</h3><p>Gebruik GitHub Pages om een website op het internet beschikbaar te maken.</p><a href="#publiceren">Bekijk publiceren <span>↗</span></a></article>
-      </div>
+    <!-- DEEL 3: KOPPELEN -->
+    <section class="section" id="koppelen">
+      <p class="label">Deel 3</p>
+      <h2>Website en sticker koppelen</h2>
+      <ol class="steps">
+        <li>Open je webadres in de browser van je telefoon en controleer of alles werkt.</li>
+        <li>Kopieer het adres (gebruik de knop hierboven).</li>
+        <li>Open <strong>NFC Tools → Schrijven → Een record toevoegen → URL/URI</strong> en plak het adres.</li>
+        <li>Tik op <strong>Schrijven</strong> en houd je telefoon tegen de sticker.</li>
+        <li>Test: houd je telefoon opnieuw tegen de sticker. Je website moet openen.</li>
+      </ol>
+      <p>Je website later aanpassen? Upload dan nieuwe bestanden naar dezelfde repository. Het adres blijft hetzelfde, dus de sticker hoeft niet opnieuw beschreven te worden.</p>
+
+      <h3>Checklist vóór je de website deelt</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Er staan geen persoonlijke of gevoelige gegevens op (naam, adres, telefoonnummer, school, locatie).</label></li>
+        <li><label><input type="checkbox"> Ik heb toestemming voor foto's en informatie van andere mensen.</label></li>
+        <li><label><input type="checkbox"> Er staan geen wachtwoorden of geheime sleutels in mijn bestanden.</label></li>
+        <li><label><input type="checkbox"> Een ouder of vertrouwde volwassene heeft meegekeken.</label></li>
+        <li><label><input type="checkbox"> Ik heb het adres getest in mijn browser.</label></li>
+      </ul>
     </section>
 
-    <section class="section split-section" id="web">
-      <div class="section-heading align-left">
-        <p class="eyebrow">DE BASIS</p><h2>Drie talen,<br>één website.</h2>
-        <p>Een website bestaat vaak uit drie belangrijke onderdelen. Denk aan een huis: structuur, uiterlijk en gedrag.</p>
-      </div>
-      <div class="language-list">
-        <article class="language-item"><div class="language-symbol html-symbol">5</div><div><h3>HTML <span>De structuur</span></h3><p>HTML vertelt de browser wat er op de pagina staat: koppen, tekst, afbeeldingen en links.</p></div></article>
-        <article class="language-item"><div class="language-symbol css-symbol">✳</div><div><h3>CSS <span>Het uiterlijk</span></h3><p>CSS bepaalt hoe alles eruitziet: kleuren, lettertypes, afstanden en de indeling.</p></div></article>
-        <article class="language-item"><div class="language-symbol js-symbol">JS</div><div><h3>JavaScript <span>Het gedrag</span></h3><p>JavaScript maakt een pagina interactief, bijvoorbeeld met knoppen, spelletjes en menu's.</p></div></article>
-      </div>
-    </section>
-
-    <section class="section build-section" id="bouwen">
-      <div class="section-heading">
-        <p class="eyebrow">TIJD OM TE MAKEN</p><h2>Je eerste mini-project</h2>
-        <p>Maak een eenvoudige pagina op je computer. Je hebt een teksteditor en een browser nodig.</p>
-      </div>
-      <div class="build-layout">
-        <div class="build-instructions">
-          <div class="instruction"><span>1</span><div><h3>Maak een map</h3><p>Maak op je computer een map met de naam <code>mijn-eerste-site</code>.</p></div></div>
-          <div class="instruction"><span>2</span><div><h3>Maak drie bestanden</h3><p>Maak <code>index.html</code>, <code>style.css</code> en <code>script.js</code> in die map.</p></div></div>
-          <div class="instruction"><span>3</span><div><h3>Schrijf en test code</h3><p>Begin met de voorbeelden hiernaast. Open daarna <code>index.html</code> in je browser.</p></div></div>
-          <div class="tip-box"><strong>Tip</strong><p>Een gratis code-editor zoals Visual Studio Code kan helpen. Sla je bestanden vaak op en probeer kleine veranderingen uit.</p></div>
-        </div>
-        <div class="example-code">
-          <div class="tabs" role="tablist" aria-label="Codevoorbeelden">
-            <button class="tab active" role="tab" aria-selected="true" data-tab="html">HTML</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="css">CSS</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="js">JavaScript</button>
-          </div>
-          <pre class="code-sample"><code id="sample-code">&lt;!doctype html&gt;
-&lt;html lang="nl"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;title&gt;Mijn pagina&lt;/title&gt;
-  &lt;link rel="stylesheet" href="style.css"&gt;
-  &lt;script src="script.js" defer&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Hallo wereld!&lt;/h1&gt;
-  &lt;p&gt;Dit is mijn eerste website.&lt;/p&gt;
-  &lt;button id="hello"&gt;Klik hier&lt;/button&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-          <div class="code-hint"><span class="live-dot"></span> Kies een tab om andere code te bekijken.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section github-section" id="github">
-      <div class="github-card">
-        <div class="github-copy">
-          <p class="eyebrow">JE CODE BEWAREN</p><h2>Maak kennis met GitHub.</h2>
-          <p>GitHub is een plek op het internet waar je codeprojecten kunt bewaren en beheren. Zo kun je later verder werken, wijzigingen terugvinden en samenwerken.</p>
-          <ul class="check-list"><li>Een <strong>repository</strong> is de projectmap op GitHub.</li><li>Een <strong>commit</strong> is een opgeslagen momentopname van wijzigingen.</li><li><strong>Git</strong> helpt om wijzigingen bij te houden.</li></ul>
-          <a class="button button-light" href="https://github.com/" target="_blank" rel="noopener noreferrer">Bekijk GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="github-visual" aria-hidden="true"><div class="repo-card"><div class="repo-top"><span class="repo-icon">⌘</span><span>mijn-website</span><span class="repo-public">PUBLIC</span></div><div class="repo-line"></div><div class="repo-file"><span>▣</span> index.html <small>HTML</small></div><div class="repo-file"><span>▣</span> style.css <small>CSS</small></div><div class="repo-file"><span>▣</span> script.js <small>JS</small></div><div class="commit"><span class="commit-dot"></span> Eerste versie opgeslagen</div></div></div>
-      </div>
-      <p class="account-note"><strong>Even opletten met accounts:</strong> GitHub vereist dat gebruikers minstens 13 jaar oud zijn; in sommige landen kan de minimumleeftijd hoger liggen. Gebruik een echte geboortedatum. Deel nooit iemands wachtwoord of account. Vraag een ouder/verzorger om samen de actuele regels te bekijken als je nog niet oud genoeg bent.</p>
-    </section>
-
-    <section class="section publish-section" id="publiceren">
-      <div class="section-heading">
-        <p class="eyebrow">VAN BESTAND NAAR WEBSITE</p><h2>Publiceren met GitHub Pages</h2>
-        <p>GitHub Pages kan een website tonen die bestaat uit HTML-, CSS- en JavaScript-bestanden.</p>
-      </div>
-      <div class="publish-flow">
-        <div class="publish-step"><span class="flow-number">01</span><div class="flow-icon">▤</div><h3>Je bestanden</h3><p>Je project bevat bijvoorbeeld <code>index.html</code>, <code>style.css</code> en <code>script.js</code>.</p></div>
-        <div class="flow-arrow">→</div>
-        <div class="publish-step"><span class="flow-number">02</span><div class="flow-icon">⌘</div><h3>Je repository</h3><p>De bestanden staan in een repository op GitHub.</p></div>
-        <div class="flow-arrow">→</div>
-        <div class="publish-step"><span class="flow-number">03</span><div class="flow-icon">◎</div><h3>GitHub Pages</h3><p>Je stelt Pages in via de repository-instellingen en kiest de publicatiebron.</p></div>
-        <div class="flow-arrow">→</div>
-        <div class="publish-step"><span class="flow-number">04</span><div class="flow-icon">↗</div><h3>Je website</h3><p>GitHub geeft je een webadres waar bezoekers de site kunnen bekijken.</p></div>
-      </div>
-      <div class="publish-callout"><div><strong>Belangrijk om te weten</strong><p>Een GitHub Pages-website is openbaar op het internet. Ook als de broncode in een privérepository staat, kan de gepubliceerde website voor iedereen toegankelijk zijn.</p></div><a class="text-link" href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">Officiële Pages-handleiding ↗</a></div>
-    </section>
-
-    <section class="section safety-section" id="veilig">
-      <div class="safety-heading"><div class="shield">✓</div><div><p class="eyebrow">EERST EVEN CHECKEN</p><h2>Veilig online is slim bouwen.</h2><p>Alles wat je publiceert, kan door anderen worden bekeken, gekopieerd of opgeslagen. Denk dus na vóór je op publiceren klikt.</p></div></div>
-      <div class="safety-grid">
-        <article><span class="safety-no">01</span><h3>Houd privé privé</h3><p>Publiceer geen volledige naam, thuisadres, telefoonnummer, school, dagelijkse planning of live locatie.</p></article>
-        <article><span class="safety-no">02</span><h3>Let op foto's</h3><p>Deel geen privéfoto's. Vraag toestemming voordat je foto's of informatie van andere mensen gebruikt.</p></article>
-        <article><span class="safety-no">03</span><h3>Bescherm geheimen</h3><p>Zet nooit wachtwoorden, API-sleutels, toegangstokens of andere geheime gegevens in je code.</p></article>
-        <article><span class="safety-no">04</span><h3>Vraag een tweede blik</h3><p>Laat een ouder of vertrouwde volwassene je website bekijken vóór je hem openbaar maakt.</p></article>
-      </div>
-      <div class="safety-check">
-        <div><h3>Mijn publicatie-checklist</h3><p>Vink alles af voordat je website online gaat.</p></div>
-        <label><input type="checkbox"> Ik heb geen persoonlijke of gevoelige informatie gedeeld.</label>
-        <label><input type="checkbox"> Ik heb toestemming voor foto's en informatie van anderen.</label>
-        <label><input type="checkbox"> Er staan geen wachtwoorden of geheime sleutels in mijn bestanden.</label>
-        <label><input type="checkbox"> Een ouder of vertrouwde volwassene heeft meegekeken.</label>
-      </div>
-    </section>
-
-    <section class="section nfc-section" id="nfc">
-      <div class="nfc-copy"><p class="eyebrow">DE STICKER DIE JE HIERHEEN BRACHT</p><h2>Wat heeft NFC hiermee te maken?</h2><p>NFC betekent <em>Near Field Communication</em>. Het is een manier waarop apparaten op heel korte afstand informatie kunnen uitwisselen. Een NFC-sticker kan bijvoorbeeld een websiteadres bevatten.</p><p>Je telefoon leest het adres wanneer je hem dicht bij de sticker houdt. De sticker bewaart dus niet deze hele website: hij verwijst naar het webadres.</p></div>
-      <div class="nfc-visual"><div class="nfc-rings"><span></span><span></span><span></span><div class="nfc-chip">NFC</div></div><p>tik met je telefoon<br><strong>en open de website</strong></p></div>
-      <div class="nfc-tools"><h3>NFC-stickers programmeren</h3><p>Met <strong>NFC Tools</strong> kun je een standaard URL-record op een sticker schrijven. Met <strong>NFC Tasks</strong> kun je, samen met de benodigde app en machtigingen, bepaalde acties automatiseren. Niet elke actie werkt op elke Android-versie of telefoon.</p><div class="tool-links"><a href="https://play.google.com/store/apps/details?id=com.wakdev.wdnfc" target="_blank" rel="noopener noreferrer">NFC Tools voor Android ↗</a><a href="https://www.wakdev.com/en/apps/other-apps/nfc-tasks" target="_blank" rel="noopener noreferrer">NFC Tasks uitleg ↗</a></div><p class="small-note">Schrijf pas naar de sticker wanneer je definitieve websiteadres klaar is. Maak de sticker niet alleen-lezen; zo kun je het adres later nog aanpassen.</p></div>
-    </section>
-
-    <section class="final-cta">
-      <p class="eyebrow">KLAAR VOOR DE START?</p><h2>Het web is jouw bouwplaats.</h2><p>Begin klein, probeer dingen uit en wees niet bang om fouten te maken. Elke ontwikkelaar leert door te bouwen.</p><a class="button button-primary" href="#bouwen">Terug naar de eerste stap ↑</a>
+    <!-- MEER LEREN -->
+    <section class="section" id="leren">
+      <p class="label">Verder</p>
+      <h2>Meer leren over GitHub</h2>
+      <p>Wil je begrijpen hoe GitHub echt werkt (versies bijhouden, samenwerken, branches)? Deze bronnen helpen je op weg.</p>
+      <ul class="links">
+        <li>
+          <a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener noreferrer">GitHub “Hello World”-handleiding ↗</a>
+          <span>Officiële stap-voor-stap introductie (Engels).</span>
+        </li>
+        <li>
+          <a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">GitHub Skills ↗</a>
+          <span>Gratis interactieve cursussen, rechtstreeks op GitHub.</span>
+        </li>
+        <li>
+          <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">Documentatie GitHub Pages ↗</a>
+          <span>Alles over publiceren en problemen oplossen.</span>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/results?search_query=github+voor+beginners" target="_blank" rel="noopener noreferrer">Video's: “GitHub voor beginners” ↗</a>
+          <span>Zoekresultaten op YouTube. Kies een recente video met goede beoordelingen.</span>
+        </li>
+      </ul>
     </section>
   </main>
-  <footer><a class="brand" href="#"><span class="brand-mark">&lt;/&gt;</span><span>webbouwen<span class="brand-dot">.</span></span></a><p>Gemaakt om nieuwsgierigheid om te zetten in code.</p><span>Leer • Bouw • Test • Herhaal</span></footer>
+
+  <footer>
+    <span>NFC &amp; Web</span>
+    <a href="#top">Naar boven ↑</a>
+  </footer>
 </body>
 </html>

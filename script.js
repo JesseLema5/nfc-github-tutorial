@@ -1,56 +1,74 @@
-const samples = {
-  html: `<!doctype html>
-<html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <title>Mijn pagina</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer><\/script>
-</head>
-<body>
-  <h1>Hallo wereld!</h1>
-  <p>Dit is mijn eerste website.</p>
-  <button id="hello">Klik hier</button>
-</body>
-</html>`,
-  css: `body {
-  font-family: Arial, sans-serif;
-  background: #f2efff;
-  color: #24213b;
-  padding: 40px;
+// Webadres-generator voor GitHub Pages + kopieerknop
+
+const userInput = document.querySelector("#gh-user");
+const repoInput = document.querySelector("#gh-repo");
+const output = document.querySelector("#url-output");
+const copyButton = document.querySelector("#copy-url");
+const form = document.querySelector("#url-builder");
+
+const placeholderHTML =
+  "https://<em>gebruikersnaam</em>.github.io/<em>repository</em>/";
+
+let currentUrl = "";
+
+// GitHub-gebruikersnamen: letters, cijfers en koppeltekens
+function cleanUser(value) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
 }
 
-h1 {
-  color: #7057e8;
+// Repositorynamen: letters, cijfers, punt, koppelteken en underscore
+function cleanRepo(value) {
+  return value.trim().replace(/\s+/g, "-").replace(/[^A-Za-z0-9._-]/g, "");
 }
 
-button {
-  background: #7057e8;
-  color: white;
-  border: 0;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}`,
-  js: `const button = document.querySelector("#hello");
+function update() {
+  const user = cleanUser(userInput.value);
+  const repo = cleanRepo(repoInput.value);
 
-button.addEventListener("click", () => {
-  alert("Goed gedaan! Je JavaScript werkt.");
-});`
-};
+  if (!user || !repo) {
+    currentUrl = "";
+    output.innerHTML = placeholderHTML;
+    copyButton.disabled = true;
+    return;
+  }
 
-const codeBox = document.querySelector("#sample-code");
-const tabButtons = document.querySelectorAll(".tab");
+  // Een repository met de naam <gebruikersnaam>.github.io staat op de hoofdlocatie
+  const isUserSite = repo.toLowerCase() === `${user}.github.io`;
+  currentUrl = isUserSite
+    ? `https://${user}.github.io/`
+    : `https://${user}.github.io/${repo}/`;
 
-tabButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const tabName = button.dataset.tab;
-    codeBox.textContent = samples[tabName];
+  output.textContent = currentUrl;
+  copyButton.disabled = false;
+}
 
-    tabButtons.forEach((tab) => {
-      const selected = tab === button;
-      tab.classList.toggle("active", selected);
-      tab.setAttribute("aria-selected", String(selected));
-    });
-  });
-});
+async function copyUrl() {
+  if (!currentUrl) return;
+
+  try {
+    await navigator.clipboard.writeText(currentUrl);
+  } catch (error) {
+    // Fallback voor browsers zonder clipboard-toegang
+    const range = document.createRange();
+    range.selectNodeContents(output);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.execCommand("copy");
+    selection.removeAllRanges();
+  }
+
+  const original = copyButton.textContent;
+  copyButton.textContent = "Gekopieerd ✓";
+  setTimeout(() => {
+    copyButton.textContent = original;
+  }, 1800);
+}
+
+if (form) {
+  userInput.addEventListener("input", update);
+  repoInput.addEventListener("input", update);
+  copyButton.addEventListener("click", copyUrl);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+}
